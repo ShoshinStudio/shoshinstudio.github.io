@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html lang="de"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:transparent;color:#f5f5f2;font:16px/1.5 Arial,Helvetica,sans-serif}
+  .shell{border-radius:13px;border:1px solid #59606b;background:linear-gradient(160deg,#252b32 0%,#12171d 80%);padding:22px;max-width:1010px;margin:0 auto}
+  .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:#d5c6a8;font-weight:700}
+  h2{font-family:Georgia,serif;margin:7px 0 3px;font-size:clamp(24px,5vw,33px);font-weight:600}
+  p.sub{font-size:14px;color:#c5cbd1;margin:0 0 18px}
+  .controlRow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  label[for="chapter-select"]{display:block;font-size:13px;margin-bottom:5px;color:#d3d6dc}
+  select{width:min(100%,420px);font-size:15px;background:#10151b;color:white;border:1px solid #7d8490;border-radius:7px;padding:10px 12px}
+  .picker{flex:1 1 290px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  button{font:inherit;cursor:pointer;border:1px solid #7e8896;border-radius:7px;background:#2b323d;color:#f8f8f8;padding:10px 13px}
+  button:hover{background:#424d59}
+  button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d1bea1;outline-offset:2px}
+  .player{margin:14px 0 3px}
+  audio{display:block;width:100%;height:52px;accent-color:#d5c6a8}
+  .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:9px 0 0}
+  .meta, .meta a{font-size:12px;color:#c9d3df}
+  a:hover{color:#fff}
+  .chapters{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;max-height:228px;overflow:auto;padding:5px 4px 5px 0;margin:10px 0 0}
+  .chapters button{padding:7px 3px;font-weight:bold;font-size:13px;min-height:36px}
+  .chapters button.active{background:#d7c29d;color:#162027;border-color:#d7c29d}
+  .detail{border-top:1px solid #49535f;margin-top:17px;padding-top:12px}
+  .detail summary{cursor:pointer;font-size:13px;color:#e8ddcc}
+  .note{font-size:12px;color:#bfc7d1;margin:13px 0 0}
+  .state{min-height:18px;font-size:12px;color:#f2d6a0;margin-top:7px}
+  @media(max-width:650px){.shell{padding:16px}.chapters{grid-template-columns:repeat(5,1fr);gap:6px;max-height:215px}.actions button{flex:1}h2{font-size:27px}}
+</style></head><body>
+<section aria-label="Die Mondjuden vollständiges Hörbuch" class="shell">
+<div class="eyebrow">Shoshin Studio · Vollständiges Hörbuch</div>
+<h2>Die Mondjuden</h2>
+<p class="sub">Mit Claudia · Alle 37 Kapitel · korrigierte Hörbuchfassung, 17. November 2026</p>
+<div class="controlRow">
+<div class="picker"><label for="chapter-select">Kapitel auswählen</label><select aria-label="Kapitel auswählen" id="chapter-select"></select></div>
+<div class="actions"><button aria-label="Vorheriges Kapitel" id="previous" type="button">◀ Zurück</button><button aria-label="Nächstes Kapitel" id="next" type="button">Weiter ▶</button></div>
+</div>
+<div class="player"><audio aria-label="Hörbuchplayer" controls="" id="audio" playsinline="" preload="metadata"></audio></div>
+<div class="meta"><label><input checked="" id="auto" type="checkbox"/> Nach Kapitelende automatisch weiterspielen</label><a href="#" id="direct" rel="noopener noreferrer" target="_blank">Kapitel separat öffnen ↗</a></div>
+<div aria-live="polite" class="state" id="state" role="status"></div>
+<details class="detail"><summary>Alle 37 Kapitel anzeigen und direkt anwählen</summary><div aria-label="Kapitelliste" class="chapters" id="chapters"></div></details>
+<p class="note">Tipp: Einmal auf Play drücken. Nach dem Ende folgt das nächste Kapitel. Falls dein Browser die automatische Wiedergabe blockiert, drücke erneut Play. Du kannst jederzeit über die Auswahl zu einem anderen Kapitel springen.</p>
+</section>
+<script>
+(function(){
+  "use strict";
+  const episodes=[{"num":1,"id":"1_fc3c96FzVwQ0bnYNqwoCcea-zaP3Rwz"},{"num":2,"id":"1hIEmrc3SGgohSALiLVTP7Q0AVSdYHcYL"},{"num":3,"id":"1Ub5OVRZiWrv8xn4_w9BRpk7QBdG4A0aa"},{"num":4,"id":"1TrzjO6nO7vADsUmbFRFagpxFqvlg6Acp"},{"num":5,"id":"16WyJ7DGhey1drIOdiUH4VB0Y4Ebc62gL"},{"num":6,"id":"149Cm2fTyl2CsMlLB4M9opiH0j3uPTohv"},{"num":7,"id":"1Bu1Y1qOX8Ad3FkW8PiYLy8uQeMO8kdgl"},{"num":8,"id":"1TitqwfuGwuSlfPfIOQKhUgY-eaL8APCk"},{"num":9,"id":"1kfWPmnzQJ_AMn6wbDbV5xwJfXHFpXZ4R"},{"num":10,"id":"1Ozc20jIMhMj-CVvnHkY93hS7aqMQ_HUC"},{"num":11,"id":"1VOcEGhWu9Wc2feZg4vYQfko7TllQ_qZc"},{"num":12,"id":"1kZkmJtqiuRja5Y4-xbzjI31fXuh6hiyg"},{"num":13,"id":"1PzPVOJWsQVvFIe_tGF3HQA7oSDPfFvn-"},{"num":14,"id":"14wllKWfGgiBmw1tuE8nGH8bNwy38ncSl"},{"num":15,"id":"1xK7n3fTPh3UTjXayvgTt56ydKpmDvV1s"},{"num":16,"id":"19dAhG1SudVBgQl7jxvZSuZrfA5gavaom"},{"num":17,"id":"1_qSG4H4rLp9S-BeWd2TKX4ak1_ThxZBw"},{"num":18,"id":"1u6Z_UpyYmyY10iiGbe9ktVAIWgWE3VQ6"},{"num":19,"id":"1CzuO9qa9UGd6VFyj9jDSo46GCD90gpTI"},{"num":20,"id":"1JSbMsZirmM_SWMrVjQLLe6MikU4AhbrC"},{"num":21,"id":"1tFJelev7NEvDT7JTtCNDYR7q1aZK06KM"},{"num":22,"id":"1qAimWGGYH3mRqRT5dGzW-B_svu_yTCfU"},{"num":23,"id":"1c1Y3-9OapbKzm5t0yg2Hx4kdzVgfhQBK"},{"num":24,"id":"1eOimQwhG8wlrtxgmpuC6ExQk5Ei72uho"},{"num":25,"id":"1-mGO2TIcqWq0AYAk_Rs8GPGIOM2wKGDe"},{"num":26,"id":"1nIU6VHGaKlS3EqKApoLJHWcrzXQ0vVs3"},{"num":27,"id":"1eXgByLzMO4Kwj0iE4DjL2MhzWKzXz3-j"},{"num":28,"id":"11JMhyPJFPDUeApZ0JfU8IqzlDWwuc4bt"},{"num":29,"id":"1UqMybT-jVxaVr7GXMn7725c52yGqJjcr"},{"num":30,"id":"1ss93K1uvRMFRtSvkzK2AJ24Xg1a0m4mN"},{"num":31,"id":"1kD37vmBjjh8kIAH51rF0Q_4IPiCSFA9o"},{"num":32,"id":"1D8GkyiUn6c5EnJbKmntRzGFsDwemQ3l8"},{"num":33,"id":"1mMNYkHR5Iw5WOR6OjjymlLzw3ofdKCI_"},{"num":34,"id":"1CxbkaOyX0MYoEfLlFHg9eLUxqQLCU-Y6"},{"num":35,"id":"1zcrv6Hv5qIx_OvtdKfQo-WjZxKEiwPbC"},{"num":36,"id":"102k51xxt6_e9dFdFr5OIK0uKHKzerLdu"},{"num":37,"id":"1GFzdLqkGubOxOom2OUJeZcdcvFwblNa3"}];
+  const audio=document.getElementById('audio'),selector=document.getElementById('chapter-select');
+  const grid=document.getElementById('chapters'),direct=document.getElementById('direct'),status=document.getElementById('state');
+  const autos=document.getElementById('auto');let index=0;
+  function title(n){return n===37?'Kapitel 37 – Epilog':'Kapitel '+String(n).padStart(2,'0');}
+  function source(id){return 'https://drive.usercontent.google.com/download?id='+encodeURIComponent(id)+'&export=download';}
+  for(let i=0;i<episodes.length;i++){
+    const opt=document.createElement('option');opt.value=i;opt.textContent=title(episodes[i].num);selector.appendChild(opt);
+    const btn=document.createElement('button');btn.type='button';btn.textContent=String(episodes[i].num).padStart(2,'0');btn.title=title(episodes[i].num);btn.setAttribute('aria-label',title(episodes[i].num));btn.addEventListener('click',function(){switchTo(i,true);});grid.appendChild(btn);
+  }
+  function highlight(){Array.from(grid.children).forEach((b,i)=>{b.classList.toggle('active',i===index);b.setAttribute('aria-current',i===index?'true':'false');});}
+  function switchTo(i,play){
+    if(i<0||i>=episodes.length)return;
+    index=i;const ep=episodes[i];selector.value=String(i);highlight();
+    audio.src=source(ep.id);audio.load();
+    direct.href='https://drive.google.com/file/d/'+ep.id+'/view';
+    status.textContent='Ausgewählt: '+title(ep.num)+' von 37';
+    try{window.sessionStorage.setItem('mondjuden_chapter',String(i));}catch(e){}
+    if(play){const p=audio.play();if(p&&typeof p.catch==='function')p.catch(function(){status.textContent='Kapitel '+ep.num+' bereit – bitte Play drücken.';});}
+  }
+  selector.addEventListener('change',function(){switchTo(Number(selector.value),true);});
+  document.getElementById('previous').addEventListener('click',function(){switchTo(index-1,true);});
+  document.getElementById('next').addEventListener('click',function(){switchTo(index+1,true);});
+  audio.addEventListener('ended',function(){if(index<episodes.length-1&&autos.checked){switchTo(index+1,true);}else if(index===episodes.length-1){status.textContent='Ende des Hörbuchs – danke fürs Zuhören.';}});
+  audio.addEventListener('error',function(){if(audio.error)status.textContent='Wiedergabe fehlgeschlagen. Versuche „Kapitel separat öffnen“.';});
+  let restored=0;try{restored=Math.max(0,Math.min(episodes.length-1,Number(window.sessionStorage.getItem('mondjuden_chapter'))||0));}catch(e){}
+  switchTo(restored,false);
+})();
+</script>
+</body></html>
