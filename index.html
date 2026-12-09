@@ -36,7 +36,8 @@
   }
   function frame(now){
     raf=0;if(reduced.matches||document.hidden)return;
-    const dt=last?Math.min(.04,(now-last)/1000):1/60;last=now;clock+=dt;
+    const speedFactor=2;
+    const dt=(last?Math.min(.04,(now-last)/1000):1/60)*speedFactor;last=now;clock+=dt;
     ctx.clearRect(0,0,w,h);
     const radius=w<600?94:153, gap=w<600?12:19;
     const next=fish.map((p,i)=>{
