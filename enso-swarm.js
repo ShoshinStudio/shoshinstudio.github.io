@@ -25,7 +25,7 @@
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
     fish=[];
-    const mobile=w<600,count=Math.round(1.25*(mobile?34:clamp(Math.round(w*h/11500),55,125)));
+    const mobile=w<600,count=Math.round(1.5*Math.round(1.25*(mobile?34:clamp(Math.round(w*h/11500),55,125))));
     const golden=Math.PI*(3-Math.sqrt(5));
     for(let i=0;i<count;i++){
       const r=Math.sqrt((i+.5)/count),a=i*golden+rand(-.055,.055);
