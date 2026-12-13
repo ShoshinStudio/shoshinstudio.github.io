@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shoshinstudio.github.io/sitemap.xml
