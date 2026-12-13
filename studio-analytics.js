@@ -1,0 +1,14 @@
+(()=>{'use strict';
+const key='shoshin.analytics.consent.v1';
+let choice=null,loaded=false,panel;
+try{choice=localStorage.getItem(key)}catch(e){}
+function start(){if(loaded||choice!=='yes')return;loaded=true;const s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js?token=38d632142b7249f49e0a79f9c56ede7f';s.id='shoshin-cf-beacon';document.body.append(s)}
+function show(){panel.hidden=false;panel.querySelector('button').focus({preventScroll:true})}
+function decide(v){const revoke=loaded&&v!=='yes';choice=v;try{localStorage.setItem(key,v)}catch(e){}panel.hidden=true;if(revoke){location.reload();return}start()}
+const style=document.createElement('style');style.textContent='.sa-panel[hidden]{display:none!important}.sa-panel{position:fixed;z-index:100;bottom:14px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 28px));box-sizing:border-box;padding:16px 18px;background:#1b1c20;border:1px solid #505258;border-radius:12px;box-shadow:0 6px 25px #0007;color:#efeff1;font:14px/1.5 system-ui,sans-serif}.sa-panel p{margin:5px 0 12px;color:#c6c7cb}.sa-panel a{color:inherit;text-decoration:underline}.sa-actions{display:flex;gap:8px;flex-wrap:wrap}.sa-actions button{flex:1;min-width:120px;padding:10px;border:1px solid #777;background:#292b30;color:#fff;border-radius:6px;cursor:pointer;font:inherit}.sa-actions button:focus-visible,.sa-settings:focus-visible{outline:2px solid white;outline-offset:3px}.sa-settings{border:0;background:transparent;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0}';document.head.append(style);
+panel=document.createElement('section');panel.className='sa-panel';panel.setAttribute('aria-label','Freiwillige Besucherstatistik');panel.hidden=true;panel.innerHTML='<strong>Freiwillige Besucherstatistik</strong><p>Mit deiner Zustimmung messen wir Seitenaufrufe und Ladezeiten über Cloudflare Web Analytics (ohne Tracking-Cookies). <a href="/datenschutz.html#besuchsstatistik">Datenschutz</a></p><div class="sa-actions"><button type="button" data-choice="no">Ablehnen</button><button type="button" data-choice="yes">Erlauben</button></div>';document.body.append(panel);
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-choice]');if(b)decide(b.dataset.choice)});
+document.querySelectorAll('.sa-settings').forEach(b=>b.addEventListener('click',show));
+window.addEventListener('storage',e=>{if(e.key===key){if(loaded&&e.newValue!=='yes'){location.reload();return}choice=e.newValue;if(choice==='yes')start();panel.hidden=choice==='yes'||choice==='no'}});
+if(choice==='yes')start();else if(choice!=='no')panel.hidden=false;
+})();
