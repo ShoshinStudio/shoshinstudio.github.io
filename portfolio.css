@@ -1,0 +1,23 @@
+.portfolio{margin:clamp(42px,6vw,74px) 0;border-top:1px solid #343438;padding-top:32px}
+.portfolio h2,.project-detail h2{font-size:clamp(25px,3.8vw,38px);letter-spacing:-.04em;line-height:1.15;margin:0 0 18px;font-weight:650}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.project-card{min-width:0;display:flex;flex-direction:column;background:#1a1b1e;border:1px solid #3a3b3f;border-radius:12px;overflow:hidden;color:#e7e9eb;text-decoration:none}
+.project-card:hover,.project-card:focus-visible{border-color:#a8acb1}
+.project-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.project-card-body{display:flex;flex-direction:column;flex:1;padding:20px;gap:8px}
+.project-card h3{margin:0;font-size:clamp(19px,2.4vw,25px);font-weight:650;letter-spacing:-.035em;line-height:1.2}
+.project-card p{margin:0;color:#c3c5c9;line-height:1.55;font-size:15px}
+.project-card .project-state{color:#a8acb1;font-size:12px;font-weight:600;letter-spacing:.07em}
+.project-card .project-action{margin-top:auto;padding-top:12px;color:#e7e9eb;font-weight:600}
+.project-detail{padding-top:32px;max-width:980px;margin:auto}
+.project-detail h1{font-size:clamp(35px,6vw,68px);letter-spacing:-.05em;line-height:1.05;margin:14px 0 18px}
+.project-detail .project-lead{font-size:clamp(17px,2.4vw,22px);color:#c3c5c9;line-height:1.6;max-width:760px;margin:0 0 24px}
+.project-hero-image{width:100%;max-height:520px;object-fit:contain;display:block;border-radius:12px;background:#1a1b1e}
+.project-detail section{margin:38px 0;line-height:1.65}
+.project-detail p,.project-detail li{color:#c3c5c9}
+.project-detail .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.project-detail .project-back{display:inline-block;margin-bottom:12px}
+.project-crosslink{margin:24px 0;padding:16px 20px;border:1px solid #3a3b3f;border-radius:12px;background:#1a1b1e}
+.project-crosslink a{font-weight:600}
+@media(max-width:850px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.portfolio-grid,.project-detail .portfolio-grid{grid-template-columns:minmax(0,1fr)}.project-card-body{padding:16px}}
